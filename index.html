@@ -1,0 +1,262 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Memory Day — Our Little Book</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,600;1,400&family=Poppins:wght@300;400;500&display=swap" rel="stylesheet">
+
+<style>
+body {
+  margin: 0;
+  background: linear-gradient(120deg, #1f1c2c, #928dab);
+  font-family: 'Poppins', sans-serif;
+  height: 100vh;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  overflow: hidden;
+}
+
+.book {
+  width: 94vw;
+  max-width: 420px;
+  height: 82vh;
+  perspective: 2000px;
+}
+
+.page {
+  width: 100%;
+  height: 100%;
+  position: absolute;
+  background:
+    url("https://www.transparenttextures.com/patterns/paper-fibers.png"),
+    linear-gradient(135deg, #fffdf8, #f2ede4);
+  border-radius: 22px 18px 26px 20px;
+  box-shadow: 0 20px 40px rgba(0,0,0,0.3);
+  transform-origin: left;
+  transform-style: preserve-3d;
+  transition: transform 1s ease;
+  padding: 22px;
+  box-sizing: border-box;
+  color: #333;
+}
+
+.page h1, .page h2 {
+  font-family: 'Playfair Display', serif;
+  letter-spacing: 1px;
+}
+
+.page-number {
+  position: absolute;
+  bottom: 14px;
+  right: 18px;
+  font-size: 12px;
+  opacity: 0.5;
+}
+
+.flipped {
+  transform: rotateY(-180deg);
+}
+
+/* COVER */
+.cover {
+  background: linear-gradient(135deg, #cbb4d4, #20002c);
+  color: white;
+  text-align: center;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 10px;
+}
+
+/* FOTO – TIDAK TERPOTONG */
+.photo {
+  width: 100%;
+  height: auto;
+  max-height: 240px;
+  object-fit: contain;
+  border: 6px solid #fff;
+  border-radius: 18px;
+  box-shadow: 0 10px 22px rgba(0,0,0,0.25);
+  transform: rotate(-2deg);
+  margin: 14px 0;
+  background: #fff;
+}
+
+.page:nth-child(even) .photo {
+  transform: rotate(2deg);
+}
+
+/* NOTE – SCRAPBOOK */
+.note {
+  background: #fff7d6;
+  padding: 14px;
+  font-size: 0.9em;
+  box-shadow:
+    0 8px 18px rgba(0,0,0,0.25),
+    inset 0 0 10px rgba(0,0,0,0.05);
+  border-radius: 20px 14px 22px 16px;
+  transform: rotate(-1.5deg);
+  margin-top: 14px;
+}
+
+.page:nth-child(even) .note {
+  transform: rotate(1.2deg);
+}
+
+/* STICKER */
+.sticker {
+  position: absolute;
+  font-size: 22px;
+  opacity: 0.8;
+}
+
+/* HINT */
+.hint {
+  position: absolute;
+  bottom: 12px;
+  color: white;
+  font-size: 12px;
+  opacity: 0.7;
+}
+</style>
+</head>
+
+<body>
+
+<audio id="bgMusic" loop>
+  <source src="lagu.mp3" type="audio/mpeg">
+</audio>
+
+<div class="book" id="book">
+
+<!-- COVER -->
+<div class="page cover">
+  <h1>Memory Day</h1>
+  <p>our little story</p>
+  <p>💌✨📖</p>
+  <div class="note">Tap pelan-pelan ya sayang 🤍</div>
+  <div class="page-number">1</div>
+</div>
+
+<!-- PAGE 2 -->
+<div class="page">
+  <span class="sticker" style="top:20px; right:25px;">🤍</span>
+  <h2>Assalamualaikum sayangg🤍</h2>
+  <div class="note">
+    NANTI DIBACA PAS KAMU LAGI SENDIRIAN YAHH!!!
+  </div>
+  <div class="page-number">2</div>
+</div>
+
+<!-- PAGE 3 -->
+<div class="page">
+  <span class="sticker" style="bottom:30px; left:20px;">📸</span>
+  <p>Foto pertama kita yang kamu mau.</p>
+  <img src="foto4.jpg" class="photo">
+  <div class="page-number">3</div>
+</div>
+
+<!-- PAGE 4 -->
+<div class="page">
+  <div class="note">
+    Dari banyak manusia di dunia,<br>
+    kamu adalah manusia favorite dan rumah buat aku pulang kalau capee😊🫶🏼
+  </div>
+  <div class="page-number">4</div>
+</div>
+
+<!-- PAGE 5 -->
+<div class="page">
+  <span class="sticker" style="top:18px; left:22px;">🌙</span>
+  <h2>Moment 🌙</h2>
+  <img src="foto3.jpg" class="photo">
+  <div class="note">
+    Mungkin ini cuma Kenangan kecil, tapi bagi ku ini sangat berarti.
+  </div>
+  <div class="page-number">5</div>
+</div>
+
+<!-- PAGE 6 -->
+<div class="page">
+  <h2>Special Dates 🎂</h2>
+  <div class="note">
+    Aku — <strong>08 • 09 • 2006</strong><br>
+    Kamu — <strong>10 • 10 • 2004</strong>
+  </div>
+  <p>🎉🎈</p>
+  <div class="page-number">6</div>
+</div>
+
+<!-- PAGE 7 -->
+<div class="page">
+  <h2>Distance 🌍</h2>
+  <img src="foto9.jpg" class="photo">
+  <div class="note">
+    Kita memang LDR, tapi soal rasa nggak pernah jauh.
+  </div>
+  <div class="page-number">7</div>
+</div>
+
+<!-- PAGE 8 -->
+<div class="page">
+  <h2>Moment 📸</h2>
+  <img src="foto8.jpg" class="photo">
+  <div class="note">
+    Hari ini aku inget kita ketawa bareng.
+    Walaupun cuma lewat layar,
+    rasanya tetep hangat.
+  </div>
+  <div class="page-number">8</div>
+</div>
+
+<!-- PAGE 9 -->
+<div class="page">
+  <div class="note">
+    Kalau suatu hari kamu buka ini lagi,
+    semoga kamu ngerasa…
+    disayang, ditemani, dan ndaa ngerasaa sendirian yaa sayangg,
+    disini ada akuu🫶🏼🥰
+    KITA BUKAN CUMA LAMA TAPI SELAMANYAA
+    LOVEE UU MOREE MOREE BABYY😘😘💗🌷
+  </div>
+  <p>🤍✨</p>
+  <div class="page-number">9</div>
+</div>
+
+</div>
+
+<div class="hint">👉 Tap layar buat buka halaman</div>
+
+<script>
+const music = document.getElementById("bgMusic");
+let started = false;
+document.addEventListener("click", () => {
+  if (!started) {
+    music.play();
+    started = true;
+  }
+});
+
+const pages = document.querySelectorAll('.page');
+let current = 0;
+
+pages.forEach((page, index) => {
+  page.style.zIndex = pages.length - index;
+});
+
+document.addEventListener('click', () => {
+  if (current < pages.length) {
+    pages[current].classList.add('flipped');
+    current++;
+  } else {
+    pages.forEach(p => p.classList.remove('flipped'));
+    current = 0;
+  }
+});
+</script>
+
+</body>
+</html>
